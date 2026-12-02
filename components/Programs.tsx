@@ -32,6 +32,10 @@ export default function Programs() {
             <ProgramCard key={program.id} program={program} />
           ))}
         </div>
+
+        <p className="mt-10 text-center font-serif text-xs italic text-charcoal/60">
+          * Orientación general; no reemplaza la consulta con un nutricionista.
+        </p>
       </div>
     </section>
   );
