@@ -12,9 +12,9 @@ export default function ProgramCard({ program }: { program: Program }) {
           : "border-charcoal/20 bg-[#F2EDE4] text-charcoal hover:border-charcoal/40"
       }`}
     >
-      {featured && (
+      {(program.badge || featured) && (
         <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-hinomaru px-4 py-1 font-display text-[10px] font-bold uppercase tracking-[0.16em] text-ivory shadow">
-          MÁS ELEGIDO
+          {program.badge ?? "MÁS ELEGIDO"}
         </span>
       )}
 
@@ -57,8 +57,19 @@ export default function ProgramCard({ program }: { program: Program }) {
 
       <div className="mt-8 text-center">
         <p className={`font-display text-3xl font-black tracking-tight ${featured ? "text-ivory" : "text-charcoal"}`}>
-          {program.price}
+          {program.pricePerSession}
+          <span className={`ml-1.5 font-display text-xs font-bold uppercase tracking-[0.1em] ${featured ? "text-ivory/70" : "text-charcoal/60"}`}>
+            por sesión
+          </span>
         </p>
+        <p className={`mt-1 font-serif text-xs ${featured ? "text-ivory/70" : "text-charcoal/65"}`}>
+          {program.sessions} · {program.price} en total
+        </p>
+        {program.savings && (
+          <p className="mt-2 inline-block border border-hinomaru/60 px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-hinomaru">
+            {program.savings}
+          </p>
+        )}
         <PlanCTA
           programId={program.id}
           className={`mt-4 block w-full py-4 text-center font-display text-xs font-bold uppercase tracking-[0.14em] transition ${

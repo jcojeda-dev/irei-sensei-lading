@@ -4,7 +4,14 @@ export type Program = {
   kanji: string;
   subtitle: string;
   quote: string;
+  /** Precio total del paquete (se muestra en pequeño). */
   price: string;
+  /** Precio por sesión (se muestra en grande). */
+  pricePerSession: string;
+  /** Ahorro frente a Hajimete, en la etiqueta bajo el precio. */
+  savings?: string;
+  /** Etiqueta superior de la tarjeta. Si no hay, "featured" muestra "MÁS ELEGIDO". */
+  badge?: string;
   priceNote?: string;
   sessions: string;
   validity: string;
@@ -22,6 +29,7 @@ export const programs: Program[] = [
     subtitle: "EL COMIENZO",
     quote: "Todo gran camino comienza con un primer paso.",
     price: "S/ 850",
+    pricePerSession: "S/ 106",
     priceNote: "Propuesta comercial sujeta a validación.",
     sessions: "8 sesiones",
     validity: "Vigencia: 30 días",
@@ -39,6 +47,8 @@ export const programs: Program[] = [
     subtitle: "DISCIPLINA Y CONSTANCIA",
     quote: "La disciplina de hoy construye la versión de mañana.",
     price: "S/ 1,200",
+    pricePerSession: "S/ 100",
+    savings: "Ahorras S/ 75",
     sessions: "12 sesiones",
     validity: "Vigencia: hasta 45 días",
     detail:
@@ -62,6 +72,9 @@ export const programs: Program[] = [
     subtitle: "MAESTRÍA Y EXCELENCIA",
     quote: "El verdadero desafío no es vencer a otros. Es superarte a ti mismo.",
     price: "S/ 1,700",
+    pricePerSession: "S/ 85",
+    savings: "Ahorras S/ 425",
+    badge: "MEJOR PRECIO",
     priceNote: "Propuesta comercial sujeta a validación.",
     sessions: "20 sesiones",
     validity: "Vigencia: hasta 45 días",
